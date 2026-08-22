@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "A Little Something"
+description = "A cinematic, mobile-first romantic surprise website with a code-drawn bouquet of eight lilies and four roses, plus a personal letter reveal."
+version = "1.0.0"
+id = "artifacts/romantic-bouquet-surprise"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23827
+
+[services.development]
+run = "pnpm --filter @workspace/romantic-bouquet-surprise run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/romantic-bouquet-surprise", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/romantic-bouquet-surprise/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23827"
+BASE_PATH = "/"
