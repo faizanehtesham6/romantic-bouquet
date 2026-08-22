@@ -755,3 +755,148 @@ h1 em {
     transition-duration: .01ms !important;
   }
 }
+
+/* Final heart scene — isolated additions; the original scene rules above remain unchanged. */
+.heart-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  min-width: 320px;
+  overflow: hidden;
+  background: #0d0911;
+  color: #eadbcf;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.heart-scene[hidden] {
+  display: none;
+}
+
+.heart-scene.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  animation: final-scene-in 1.25s ease-out both;
+}
+
+.heart-atmosphere {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(92, 28, 101, .24), transparent 31%),
+    radial-gradient(ellipse at 50% 60%, rgba(33, 16, 46, .46), transparent 53%);
+}
+
+.heart-atmosphere::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 16%, rgba(4, 3, 7, .48) 78%);
+  content: "";
+}
+
+.heart-drawing {
+  position: relative;
+  z-index: 1;
+  width: min(84vw, 352px);
+  aspect-ratio: 320 / 300;
+  margin-top: -7vh;
+}
+
+.drawn-heart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 5px rgba(202, 71, 209, .42)) drop-shadow(0 0 17px rgba(123, 42, 164, .25));
+}
+
+.heart-line {
+  fill: none;
+  stroke: #b83cc5;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .92;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-heart-line 2.15s cubic-bezier(.3, .1, .2, 1) var(--heart-delay, 0s) forwards;
+}
+
+.heart-line-soft {
+  stroke: #8e3c9e;
+  stroke-width: .78;
+  opacity: .7;
+}
+
+.heart-line-fine {
+  stroke: #d268d4;
+  stroke-width: .52;
+  opacity: .66;
+}
+
+.heart-loop {
+  stroke: #6e267f;
+  stroke-width: .62;
+  opacity: .68;
+}
+
+.heart-line:nth-child(1) { --heart-delay: .45s; }
+.heart-line:nth-child(2) { --heart-delay: .85s; }
+.heart-line:nth-child(3) { --heart-delay: 1.22s; }
+.heart-line:nth-child(4) { --heart-delay: 1.56s; }
+.heart-line:nth-child(5) { --heart-delay: 1.92s; }
+.heart-line:nth-child(6) { --heart-delay: 2.2s; }
+.heart-line:nth-child(7) { --heart-delay: 2.52s; }
+.heart-line:nth-child(8) { --heart-delay: 2.76s; }
+.heart-line:nth-child(9) { --heart-delay: 3s; }
+.heart-line:nth-child(10) { --heart-delay: 3.18s; }
+
+.heart-message {
+  position: absolute;
+  right: 20px;
+  bottom: max(44px, calc(env(safe-area-inset-bottom) + 28px));
+  left: 20px;
+  z-index: 2;
+  text-align: center;
+}
+
+.heart-message p {
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.heart-message-primary {
+  color: #ddc7d7;
+  font-family: var(--serif);
+  font-size: clamp(20px, 5.5vw, 25px);
+  letter-spacing: .015em;
+  animation: final-message-in .85s ease-out 5.25s forwards;
+}
+
+.heart-message-secondary {
+  margin-top: 14px !important;
+  color: #b892b7;
+  font-family: var(--serif);
+  font-size: clamp(18px, 4.8vw, 22px);
+  font-style: italic;
+  animation: final-message-in .75s ease-out 6.2s forwards;
+}
+
+@keyframes final-scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes draw-heart-line {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: .9; }
+  100% { stroke-dashoffset: 0; opacity: inherit; }
+}
+
+@keyframes final-message-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
