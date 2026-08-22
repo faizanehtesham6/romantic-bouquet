@@ -4,12 +4,15 @@
   var overlay = document.getElementById("note-overlay");
   var trigger = document.querySelector(".note-trigger");
   var closeTargets = document.querySelectorAll("[data-close-note]");
-  var closeButton = document.querySelector(".close-note");
+  var nextButton = document.getElementById("next-note");
   var lastFocusedElement = null;
   var closeTimer = null;
   var heartScene = document.getElementById("heart-scene");
   var heartLines = heartScene ? heartScene.querySelectorAll(".heart-line") : [];
   var finalSceneShown = false;
+  var nightSkyTimer = null;
+  var messageTimers = [];
+  var finalMessages = heartScene ? heartScene.querySelectorAll(".heart-message p") : [];
 
   function prepareHeartDrawing() {
     heartLines.forEach(function (line) {
@@ -27,6 +30,33 @@
     heartScene.hidden = false;
     heartScene.classList.add("is-visible");
     document.body.classList.add("note-is-open");
+    window.clearTimeout(nightSkyTimer);
+    nightSkyTimer = window.setTimeout(function () {
+      heartScene.classList.add("night-sky-active");
+    }, 5550);
+    revealFinalMessages();
+  }
+
+  function revealFinalMessages() {
+    finalMessages.forEach(function (message) {
+      message.classList.remove("is-visible");
+    });
+    messageTimers.forEach(function (timer) {
+      window.clearTimeout(timer);
+    });
+    messageTimers = [
+      window.setTimeout(function () {
+        finalMessages[0].classList.add("is-visible");
+      }, 7050),
+      window.setTimeout(function () {
+        finalMessages[0].classList.remove("is-visible");
+        finalMessages[1].classList.add("is-visible");
+      }, 8650),
+      window.setTimeout(function () {
+        finalMessages[1].classList.remove("is-visible");
+        finalMessages[2].classList.add("is-visible");
+      }, 10050)
+    ];
   }
 
   function openNote() {
@@ -37,7 +67,7 @@
     overlay.classList.remove("is-closing");
     document.body.classList.add("note-is-open");
     window.requestAnimationFrame(function () {
-      if (closeButton) closeButton.focus();
+      if (nextButton) nextButton.focus();
     });
   }
 
@@ -62,6 +92,7 @@
   }
 
   if (trigger) trigger.addEventListener("click", openNote);
+  if (nextButton) nextButton.addEventListener("click", closeNote);
   closeTargets.forEach(function (target) {
     target.addEventListener("click", closeNote);
   });

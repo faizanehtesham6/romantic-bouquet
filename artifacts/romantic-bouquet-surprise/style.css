@@ -609,30 +609,6 @@ h1 em {
   border-color: rgba(126, 82, 66, .1);
 }
 
-.close-note {
-  position: absolute;
-  top: 11px;
-  right: 14px;
-  z-index: 3;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #7e6258;
-  cursor: pointer;
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 300;
-  line-height: 1;
-}
-
-.close-note:hover,
-.close-note:focus-visible {
-  color: var(--rose-deep);
-  outline: none;
-}
-
 .letter-inner {
   position: relative;
   max-height: min(680px, calc(100dvh - 36px));
@@ -692,6 +668,33 @@ h1 em {
   letter-spacing: .15em;
   text-align: center;
   text-transform: uppercase;
+}
+
+.next-note {
+  display: block;
+  min-width: 116px;
+  min-height: 44px;
+  margin: 32px auto 0;
+  padding: 10px 20px;
+  border: 1px solid rgba(126, 82, 66, .55);
+  border-radius: 999px;
+  background: rgba(255, 246, 221, .22);
+  color: #74534e;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .23em;
+  text-transform: uppercase;
+  transition: background-color .3s ease, border-color .3s ease, transform .3s ease;
+}
+
+.next-note:hover,
+.next-note:focus-visible {
+  border-color: #9b5d5b;
+  background: rgba(255, 246, 221, .42);
+  outline: none;
+  transform: translateY(-1px);
 }
 
 @keyframes float-in {
@@ -796,6 +799,67 @@ h1 em {
   content: "";
 }
 
+.night-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 29%, rgba(83, 35, 112, .18), transparent 22%),
+    linear-gradient(180deg, rgba(9, 7, 18, .2), rgba(3, 6, 15, .78));
+  color: rgba(224, 215, 244, .58);
+  opacity: 0;
+  transition: opacity 2.2s ease;
+}
+
+.heart-scene.night-sky-active .night-sky {
+  opacity: 1;
+}
+
+.moon {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  width: clamp(58px, 17vw, 76px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 33%, #fffdf4 0 10%, #ede4e7 53%, #c7bad1 100%);
+  box-shadow: 0 0 18px rgba(241, 228, 249, .22), 0 0 58px rgba(143, 103, 186, .18);
+}
+
+.moon::after {
+  position: absolute;
+  top: -3px;
+  left: 12px;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #0d0911;
+  content: "";
+  opacity: .34;
+}
+
+.star-field {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.shooting-stars path {
+  fill: none;
+  stroke: #f4e9f7;
+  stroke-linecap: round;
+  stroke-width: .7;
+  opacity: 0;
+  stroke-dasharray: 34 100;
+  animation: shooting-star 8s ease-in-out infinite;
+}
+
+.shooting-stars path:nth-child(2) { animation-delay: 3.3s; }
+.shooting-stars path:nth-child(3) { animation-delay: 6.1s; }
+
 .heart-drawing {
   position: relative;
   z-index: 1;
@@ -874,6 +938,11 @@ h1 em {
   margin: 0;
   opacity: 0;
   transform: translateY(10px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.heart-message p.is-visible {
+  animation: final-message-in .85s ease-out forwards;
 }
 
 .heart-message-primary {
@@ -881,7 +950,6 @@ h1 em {
   font-family: var(--serif);
   font-size: clamp(20px, 5.5vw, 25px);
   letter-spacing: .015em;
-  animation: final-message-in .85s ease-out 5.65s forwards;
 }
 
 .heart-message-secondary {
@@ -890,7 +958,6 @@ h1 em {
   font-family: var(--serif);
   font-size: clamp(18px, 4.8vw, 22px);
   font-style: italic;
-  animation: final-message-in .75s ease-out 6.75s forwards;
 }
 
 .heart-message-tertiary {
@@ -898,7 +965,6 @@ h1 em {
   color: #ead7e8;
   font-family: var(--serif);
   font-size: clamp(18px, 4.8vw, 22px);
-  animation: final-message-in .75s ease-out 7.65s forwards;
 }
 
 @keyframes final-scene-in {
@@ -915,4 +981,11 @@ h1 em {
 @keyframes final-message-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shooting-star {
+  0%, 68% { opacity: 0; transform: translate(0, 0); }
+  72% { opacity: .65; }
+  79% { opacity: 0; transform: translate(-42px, 28px); }
+  100% { opacity: 0; transform: translate(-42px, 28px); }
 }

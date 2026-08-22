@@ -125,9 +125,8 @@
     </main>
 
     <div class="note-overlay" id="note-overlay" role="dialog" aria-modal="true" aria-labelledby="note-title" hidden>
-      <div class="overlay-wash" data-close-note></div>
+      <div class="overlay-wash"></div>
         <article class="letter">
-        <button class="close-note" type="button" aria-label="Close note" data-close-note>×</button>
         <div class="letter-inner">
             <p class="letter-kicker">A note, for you</p>
             <h2 id="note-title">Dear Kanika,</h2>
@@ -145,6 +144,7 @@
               <p class="letter-signoff">— Your idiot friend :)</p>
             </div>
             <p class="letter-date">made quietly, for you</p>
+            <button class="next-note" id="next-note" type="button">Next</button>
         </div>
       </article>
     </div>
@@ -152,6 +152,31 @@
     <!-- Final scene: intentionally isolated from the original bouquet and note experience. -->
     <section class="heart-scene" id="heart-scene" aria-labelledby="heart-scene-title" hidden>
       <div class="heart-atmosphere" aria-hidden="true"></div>
+      <div class="night-sky" aria-hidden="true">
+        <div class="moon"></div>
+        <svg class="star-field" viewBox="0 0 430 850" preserveAspectRatio="none">
+          <g fill="currentColor">
+            <circle cx="28" cy="102" r=".65"/><circle cx="55" cy="190" r=".45"/><circle cx="78" cy="74" r=".6"/>
+            <circle cx="104" cy="142" r=".38"/><circle cx="128" cy="51" r=".5"/><circle cx="151" cy="218" r=".62"/>
+            <circle cx="178" cy="103" r=".42"/><circle cx="202" cy="166" r=".52"/><circle cx="227" cy="67" r=".38"/>
+            <circle cx="250" cy="120" r=".6"/><circle cx="277" cy="205" r=".42"/><circle cx="304" cy="84" r=".55"/>
+            <circle cx="335" cy="158" r=".4"/><circle cx="361" cy="58" r=".62"/><circle cx="399" cy="132" r=".48"/>
+            <circle cx="18" cy="314" r=".42"/><circle cx="47" cy="385" r=".55"/><circle cx="86" cy="278" r=".4"/>
+            <circle cx="119" cy="344" r=".62"/><circle cx="145" cy="296" r=".38"/><circle cx="185" cy="388" r=".5"/>
+            <circle cx="214" cy="324" r=".45"/><circle cx="246" cy="405" r=".6"/><circle cx="286" cy="302" r=".42"/>
+            <circle cx="322" cy="365" r=".52"/><circle cx="354" cy="279" r=".38"/><circle cx="389" cy="347" r=".58"/>
+            <circle cx="30" cy="518" r=".55"/><circle cx="67" cy="588" r=".4"/><circle cx="103" cy="476" r=".6"/>
+            <circle cx="142" cy="548" r=".42"/><circle cx="181" cy="505" r=".5"/><circle cx="223" cy="589" r=".38"/>
+            <circle cx="267" cy="489" r=".58"/><circle cx="310" cy="557" r=".44"/><circle cx="352" cy="472" r=".52"/>
+            <circle cx="398" cy="604" r=".4"/><circle cx="50" cy="744" r=".48"/><circle cx="92" cy="688" r=".58"/>
+            <circle cx="134" cy="789" r=".4"/><circle cx="196" cy="710" r=".5"/><circle cx="246" cy="770" r=".42"/>
+            <circle cx="294" cy="679" r=".6"/><circle cx="344" cy="748" r=".38"/><circle cx="401" cy="704" r=".52"/>
+          </g>
+          <g class="shooting-stars">
+            <path d="M42 245 L11 267"/><path d="M365 235 L331 257"/><path d="M294 625 L268 643"/>
+          </g>
+        </svg>
+      </div>
       <div class="heart-drawing" aria-hidden="true">
         <svg class="drawn-heart" viewBox="0 0 320 300" role="img" aria-label="A hand-drawn luminous heart">
           <g class="heart-lines">
