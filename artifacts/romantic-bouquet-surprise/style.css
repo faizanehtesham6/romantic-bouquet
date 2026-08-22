@@ -815,7 +815,7 @@ h1 em {
 .heart-line {
   fill: none;
   stroke: #b83cc5;
-  stroke-width: 1.15;
+  stroke-width: 1.28;
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: .92;
@@ -825,21 +825,29 @@ h1 em {
 }
 
 .heart-line-soft {
-  stroke: #8e3c9e;
-  stroke-width: .78;
+  stroke: #f0c9dc;
+  stroke-width: .9;
   opacity: .7;
 }
 
 .heart-line-fine {
-  stroke: #d268d4;
-  stroke-width: .52;
+  stroke: #fff7fb;
+  stroke-width: .68;
   opacity: .66;
 }
 
 .heart-loop {
-  stroke: #6e267f;
-  stroke-width: .62;
+  stroke: #fff7fb;
+  stroke-width: .72;
   opacity: .68;
+}
+
+.heart-line-pink {
+  stroke: #efb7d0;
+}
+
+.heart-line-white {
+  stroke: #fff7fb;
 }
 
 .heart-line:nth-child(1) { --heart-delay: .45s; }
@@ -873,7 +881,7 @@ h1 em {
   font-family: var(--serif);
   font-size: clamp(20px, 5.5vw, 25px);
   letter-spacing: .015em;
-  animation: final-message-in .85s ease-out 5.25s forwards;
+  animation: final-message-in .85s ease-out 5.65s forwards;
 }
 
 .heart-message-secondary {
@@ -882,7 +890,15 @@ h1 em {
   font-family: var(--serif);
   font-size: clamp(18px, 4.8vw, 22px);
   font-style: italic;
-  animation: final-message-in .75s ease-out 6.2s forwards;
+  animation: final-message-in .75s ease-out 6.75s forwards;
+}
+
+.heart-message-tertiary {
+  margin-top: 14px !important;
+  color: #ead7e8;
+  font-family: var(--serif);
+  font-size: clamp(18px, 4.8vw, 22px);
+  animation: final-message-in .75s ease-out 7.65s forwards;
 }
 
 @keyframes final-scene-in {
