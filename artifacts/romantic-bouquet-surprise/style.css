@@ -784,6 +784,11 @@ h1 em {
   animation: final-scene-in 1.25s ease-out both;
 }
 
+.heart-scene.is-exiting {
+  animation: final-scene-out 1.35s ease-in both;
+  pointer-events: none;
+}
+
 .heart-atmosphere {
   position: absolute;
   inset: -15%;
@@ -799,24 +804,35 @@ h1 em {
   content: "";
 }
 
-.night-sky {
+.night-sky-screen {
   position: absolute;
   inset: 0;
   z-index: 0;
+  display: none;
   overflow: hidden;
   background:
     radial-gradient(circle at 50% 29%, rgba(83, 35, 112, .18), transparent 22%),
     linear-gradient(180deg, rgba(9, 7, 18, .2), rgba(3, 6, 15, .78));
   color: rgba(224, 215, 244, .58);
   opacity: 0;
+  pointer-events: none;
   transition: opacity 2.2s ease;
 }
 
-.heart-scene.night-sky-active .night-sky {
-  opacity: 1;
+.night-sky-screen[hidden] {
+  display: none;
 }
 
-.moon {
+.night-sky-screen.is-visible {
+  position: fixed;
+  display: block;
+  z-index: 30;
+  opacity: 1;
+  pointer-events: auto;
+  animation: night-sky-in 2.4s ease-out both;
+}
+
+.night-sky-screen .moon {
   position: absolute;
   top: 15%;
   left: 50%;
@@ -824,11 +840,28 @@ h1 em {
   aspect-ratio: 1;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 33%, #fffdf4 0 10%, #ede4e7 53%, #c7bad1 100%);
+  background:
+    radial-gradient(ellipse at 68% 27%, rgba(101, 92, 105, .36) 0 2.5%, transparent 3%),
+    radial-gradient(ellipse at 30% 63%, rgba(116, 104, 117, .3) 0 3.5%, transparent 4%),
+    radial-gradient(ellipse at 52% 76%, rgba(120, 107, 118, .24) 0 2%, transparent 2.7%),
+    radial-gradient(circle at 36% 33%, #fffdf4 0 10%, #ede4e7 53%, #c7bad1 100%);
   box-shadow: 0 0 18px rgba(241, 228, 249, .22), 0 0 58px rgba(143, 103, 186, .18);
 }
 
-.moon::after {
+.night-sky-screen .moon::before {
+  position: absolute;
+  top: 14%;
+  left: 19%;
+  width: 16%;
+  height: 10%;
+  border-radius: 50%;
+  background: rgba(120, 107, 118, .22);
+  box-shadow: 22px 24px 0 4px rgba(111, 99, 111, .19), 37px -9px 0 -2px rgba(108, 96, 109, .22), 9px 43px 0 1px rgba(103, 91, 103, .2);
+  content: "";
+  filter: blur(.6px);
+}
+
+.night-sky-screen .moon::after {
   position: absolute;
   top: -3px;
   left: 12px;
@@ -840,14 +873,14 @@ h1 em {
   opacity: .34;
 }
 
-.star-field {
+.night-sky-screen .star-field {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
 
-.shooting-stars path {
+.night-sky-screen .shooting-stars path {
   fill: none;
   stroke: #f4e9f7;
   stroke-linecap: round;
@@ -857,8 +890,8 @@ h1 em {
   animation: shooting-star 8s ease-in-out infinite;
 }
 
-.shooting-stars path:nth-child(2) { animation-delay: 3.3s; }
-.shooting-stars path:nth-child(3) { animation-delay: 6.1s; }
+.night-sky-screen .shooting-stars path:nth-child(2) { animation-delay: 3.3s; }
+.night-sky-screen .shooting-stars path:nth-child(3) { animation-delay: 6.1s; }
 
 .heart-drawing {
   position: relative;
@@ -972,6 +1005,15 @@ h1 em {
   to { opacity: 1; }
 }
 
+@keyframes final-scene-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes night-sky-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 @keyframes draw-heart-line {
   0% { stroke-dashoffset: 1; opacity: 0; }
   8% { opacity: .9; }

@@ -8,11 +8,18 @@
   var lastFocusedElement = null;
   var closeTimer = null;
   var heartScene = document.getElementById("heart-scene");
+  var nightSkyScreen = document.getElementById("night-sky-screen");
   var heartLines = heartScene ? heartScene.querySelectorAll(".heart-line") : [];
   var finalSceneShown = false;
   var nightSkyTimer = null;
+  var nightTransitionTimer = null;
   var messageTimers = [];
   var finalMessages = heartScene ? heartScene.querySelectorAll(".heart-message p") : [];
+
+  if (nightSkyScreen) {
+    nightSkyScreen.hidden = true;
+    nightSkyScreen.classList.remove("is-visible");
+  }
 
   function prepareHeartDrawing() {
     heartLines.forEach(function (line) {
@@ -31,9 +38,7 @@
     heartScene.classList.add("is-visible");
     document.body.classList.add("note-is-open");
     window.clearTimeout(nightSkyTimer);
-    nightSkyTimer = window.setTimeout(function () {
-      heartScene.classList.add("night-sky-active");
-    }, 5550);
+    window.clearTimeout(nightTransitionTimer);
     revealFinalMessages();
   }
 
@@ -55,8 +60,23 @@
       window.setTimeout(function () {
         finalMessages[1].classList.remove("is-visible");
         finalMessages[2].classList.add("is-visible");
+        nightTransitionTimer = window.setTimeout(beginNightSkyTransition, 1750);
       }, 10050)
     ];
+  }
+
+  function beginNightSkyTransition() {
+    if (!heartScene || !nightSkyScreen) return;
+    heartScene.classList.add("is-exiting");
+    window.setTimeout(function () {
+      heartScene.hidden = true;
+      heartScene.classList.remove("is-visible", "is-exiting");
+      nightSkyScreen.classList.remove("is-visible");
+      nightSkyScreen.hidden = false;
+      window.requestAnimationFrame(function () {
+        nightSkyScreen.classList.add("is-visible");
+      });
+    }, 1350);
   }
 
   function openNote() {
