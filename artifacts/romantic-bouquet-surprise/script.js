@@ -7,8 +7,10 @@
   var nextButton = document.getElementById("next-note");
   var lastFocusedElement = null;
   var closeTimer = null;
+  var heroScene = document.getElementById("hero-scene");
   var heartScene = document.getElementById("heart-scene");
-  var nightSkyScreen = document.getElementById("night-sky-screen");
+  var finalSky = document.getElementById("final-sky");
+  var songControl = document.getElementById("song-control");
   var heartLines = heartScene ? heartScene.querySelectorAll(".heart-line") : [];
   var finalSceneShown = false;
   var nightSkyTimer = null;
@@ -16,9 +18,12 @@
   var messageTimers = [];
   var finalMessages = heartScene ? heartScene.querySelectorAll(".heart-message p") : [];
 
-  if (nightSkyScreen) {
-    nightSkyScreen.hidden = true;
-    nightSkyScreen.classList.remove("is-visible");
+  if (finalSky) {
+    finalSky.hidden = true;
+    finalSky.classList.remove("is-visible");
+  }
+  if (songControl) {
+    songControl.hidden = true;
   }
 
   function prepareHeartDrawing() {
@@ -66,15 +71,19 @@
   }
 
   function beginNightSkyTransition() {
-    if (!heartScene || !nightSkyScreen) return;
+    if (!heartScene || !finalSky) return;
     heartScene.classList.add("is-exiting");
     window.setTimeout(function () {
       heartScene.hidden = true;
       heartScene.classList.remove("is-visible", "is-exiting");
-      nightSkyScreen.classList.remove("is-visible");
-      nightSkyScreen.hidden = false;
+      if (heroScene) heroScene.hidden = true;
+      finalSky.classList.remove("is-visible");
+      finalSky.hidden = false;
       window.requestAnimationFrame(function () {
-        nightSkyScreen.classList.add("is-visible");
+        finalSky.classList.add("is-visible");
+        window.requestAnimationFrame(function () {
+          if (songControl) songControl.hidden = false;
+        });
       });
     }, 1350);
   }

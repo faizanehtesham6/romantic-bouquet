@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main class="scene" aria-labelledby="page-title">
+    <main class="scene" id="hero-scene" aria-labelledby="page-title">
       <div class="grain" aria-hidden="true"></div>
       <div class="halo halo-one" aria-hidden="true"></div>
       <div class="halo halo-two" aria-hidden="true"></div>
@@ -147,7 +147,7 @@
       </article>
     </div>
 
-    <!-- Final scene: intentionally isolated from the original bouquet and note experience. -->
+    <!-- Heart state: isolated from the original hero and note experience. -->
     <section class="heart-scene" id="heart-scene" aria-labelledby="heart-scene-title" hidden>
       <div class="heart-atmosphere" aria-hidden="true"></div>
       <div class="heart-drawing" aria-hidden="true">
@@ -173,8 +173,8 @@
       </div>
     </section>
 
-    <!-- Independent final page-like scene; it never renders during the heart scene. -->
-    <section class="night-sky-screen" id="night-sky-screen" aria-label="Night sky ending" hidden>
+    <!-- Final-sky state: the only state that contains the song control. -->
+    <section class="final-sky-screen" id="final-sky" aria-label="Night sky ending" hidden>
       <div class="night-sky-depth" aria-hidden="true"></div>
       <div class="moon" aria-hidden="true"></div>
       <svg class="star-field" viewBox="0 0 430 850" preserveAspectRatio="none" aria-hidden="true">
