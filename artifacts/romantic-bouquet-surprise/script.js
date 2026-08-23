@@ -60,7 +60,7 @@
       window.setTimeout(function () {
         finalMessages[1].classList.remove("is-visible");
         finalMessages[2].classList.add("is-visible");
-        nightTransitionTimer = window.setTimeout(beginNightSkyTransition, 1750);
+        nightTransitionTimer = window.setTimeout(beginNightSkyTransition, 2500);
       }, 10050)
     ];
   }
