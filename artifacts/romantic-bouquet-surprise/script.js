@@ -10,7 +10,6 @@
   var heroScene = document.getElementById("hero-scene");
   var heartScene = document.getElementById("heart-scene");
   var finalSky = document.getElementById("final-sky");
-  var songControl = document.getElementById("song-control");
   var heartLines = heartScene ? heartScene.querySelectorAll(".heart-line") : [];
   var finalSceneShown = false;
   var nightSkyTimer = null;
@@ -21,9 +20,6 @@
   if (finalSky) {
     finalSky.hidden = true;
     finalSky.classList.remove("is-visible");
-  }
-  if (songControl) {
-    songControl.hidden = true;
   }
 
   function prepareHeartDrawing() {
@@ -81,9 +77,6 @@
       finalSky.hidden = false;
       window.requestAnimationFrame(function () {
         finalSky.classList.add("is-visible");
-        window.requestAnimationFrame(function () {
-          if (songControl) songControl.hidden = false;
-        });
       });
     }, 1350);
   }

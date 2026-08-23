@@ -199,10 +199,11 @@
           <path d="M42 245 L11 267"/><path d="M365 235 L331 257"/><path d="M294 625 L268 643"/>
         </g>
       </svg>
-      <button class="song-control" id="song-control" type="button" aria-label="Play our song">
-        <span class="song-note" aria-hidden="true">♪</span>
-        <span>Play our song</span>
-      </button>
+      <div class="song-video-container">
+        <video class="song-video" controls preload="metadata" playsinline aria-label="Song video">
+          <source src="./assets/song-video.mp4" type="video/mp4" />
+        </video>
+      </div>
     </section>
 
     <script type="module" src="./script.js"></script>
